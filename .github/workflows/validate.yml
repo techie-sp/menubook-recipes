@@ -21,7 +21,7 @@ jobs:
         run: npm install --no-save ajv-cli@5 ajv-formats@2
 
       - name: Validate index.json
-        run: npx ajv validate -s schema/index.schema.json -d recipes/index.json --spec=draft7
+        run: npx ajv validate -c ajv-formats -s schema/index.schema.json -d recipes/index.json --spec=draft7
 
       - name: Validate each recipe file
         run: |
@@ -29,7 +29,7 @@ jobs:
           for f in recipes/*.json; do
             [ "$f" = "recipes/index.json" ] && continue
             echo "Validating $f"
-            npx ajv validate -s schema/recipe.schema.json -d "$f" --spec=draft7
+            npx ajv validate -c ajv-formats -s schema/recipe.schema.json -d "$f" --spec=draft7
           done
 
       - name: Check each recipe's id matches its filename
