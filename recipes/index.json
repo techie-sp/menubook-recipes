@@ -1,0 +1,11 @@
+[
+  {
+    "id": "spaghetti-carbonara",
+    "name": "Spaghetti Carbonara",
+    "category": "main",
+    "cuisine": "Italian",
+    "tags": ["pasta", "italian", "quick"],
+    "thumbnail": null,
+    "file": "recipes/spaghetti-carbonara.json"
+  }
+]

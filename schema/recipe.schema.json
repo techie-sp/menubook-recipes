@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/techie-sp/menubook-recipes/schema/recipe.schema.json",
+  "title": "MenuBook Recipe",
+  "type": "object",
+  "required": ["id", "name", "ingredients", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Unique slug, must match the JSON filename without extension."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "sourceUrl": { "type": ["string", "null"], "format": "uri" },
+    "platform": {
+      "type": ["string", "null"],
+      "enum": ["youtube", "instagram", "facebook", "website", "other", null]
+    },
+    "channelName": { "type": ["string", "null"] },
+    "category": {
+      "type": ["string", "null"],
+      "enum": ["breakfast", "starter", "main", "side", "dessert", "drink", "snack", "other", null]
+    },
+    "cuisine": { "type": ["string", "null"] },
+    "servings": { "type": ["number", "null"], "minimum": 0 },
+    "prepMinutes": { "type": ["number", "null"], "minimum": 0 },
+    "cookMinutes": { "type": ["number", "null"], "minimum": 0 },
+    "difficulty": {
+      "type": ["string", "null"],
+      "enum": ["easy", "medium", "hard", null]
+    },
+    "tweaks": { "type": ["string", "null"] },
+    "notes": { "type": ["string", "null"] },
+    "baseQty": { "type": ["number", "null"], "minimum": 0 },
+    "baseUnit": { "type": ["string", "null"] },
+    "image": {
+      "type": ["string", "null"],
+      "description": "Relative path under images/ in this repo, e.g. images/spaghetti-carbonara.jpg"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/ingredient" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    }
+  },
+  "definitions": {
+    "ingredient": {
+      "type": "object",
+      "required": ["name", "isHeading"],
+      "additionalProperties": false,
+      "properties": {
+        "qty": { "type": ["number", "null"] },
+        "qtyMax": { "type": ["number", "null"] },
+        "qtyText": { "type": ["string", "null"] },
+        "unit": {
+          "type": ["string", "null"],
+          "enum": [
+            "tsp", "tbsp", "cup", "g", "kg", "ml", "l", "oz", "lb",
+            "pinch", "piece", "clove", "handful", "inch", "sprig", "bunch",
+            "nos", null
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "note": { "type": ["string", "null"] },
+        "adjustToTaste": { "type": "boolean", "default": false },
+        "isHeading": { "type": "boolean" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["text", "isHeading"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "isHeading": { "type": "boolean" },
+        "videoSeconds": { "type": ["number", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

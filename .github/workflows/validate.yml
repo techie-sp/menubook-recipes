@@ -1,0 +1,47 @@
+name: Validate recipes
+
+on:
+  pull_request:
+    paths:
+      - "recipes/**"
+      - "schema/**"
+  push:
+    branches: [main]
+    paths:
+      - "recipes/**"
+      - "schema/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ajv-cli
+        run: npm install --no-save ajv-cli@5 ajv-formats@2
+
+      - name: Validate index.json
+        run: npx ajv validate -s schema/index.schema.json -d recipes/index.json --spec=draft7
+
+      - name: Validate each recipe file
+        run: |
+          set -e
+          for f in recipes/*.json; do
+            [ "$f" = "recipes/index.json" ] && continue
+            echo "Validating $f"
+            npx ajv validate -s schema/recipe.schema.json -d "$f" --spec=draft7
+          done
+
+      - name: Check every recipe file is listed in index.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const index = JSON.parse(fs.readFileSync("recipes/index.json", "utf8"));
+            const indexed = new Set(index.map(e => e.file));
+            const files = fs.readdirSync("recipes").filter(f => f.endsWith(".json") && f !== "index.json");
+            const missing = files.filter(f => !indexed.has(`recipes/${f}`));
+            if (missing.length) {
+              console.error("Recipe file(s) missing from index.json:", missing);
+              process.exit(1);
+            }
+          '

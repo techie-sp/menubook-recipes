@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/techie-sp/menubook-recipes/schema/index.schema.json",
+  "title": "MenuBook Recipe Index",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "file"],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": { "type": "string", "minLength": 1 },
+      "category": {
+        "type": ["string", "null"],
+        "enum": ["breakfast", "starter", "main", "side", "dessert", "drink", "snack", "other", null]
+      },
+      "cuisine": { "type": ["string", "null"] },
+      "tags": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": []
+      },
+      "thumbnail": {
+        "type": ["string", "null"],
+        "description": "Relative path under images/, e.g. images/spaghetti-carbonara-thumb.jpg"
+      },
+      "file": {
+        "type": "string",
+        "pattern": "^recipes/[a-z0-9]+(-[a-z0-9]+)*\\.json$",
+        "description": "Relative path to the full recipe JSON, e.g. recipes/spaghetti-carbonara.json"
+      }
+    }
+  }
+}

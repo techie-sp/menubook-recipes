@@ -1,0 +1,36 @@
+{
+  "id": "spaghetti-carbonara",
+  "name": "Spaghetti Carbonara",
+  "sourceUrl": null,
+  "platform": "other",
+  "channelName": null,
+  "category": "main",
+  "cuisine": "Italian",
+  "servings": 2,
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "difficulty": "medium",
+  "tweaks": null,
+  "notes": "Example recipe used to demonstrate the schema. Remove or replace with your own.",
+  "baseQty": 2,
+  "baseUnit": "servings",
+  "image": null,
+  "tags": ["pasta", "italian", "quick"],
+  "ingredients": [
+    { "name": "For the pasta", "isHeading": true, "qty": null, "qtyMax": null, "qtyText": null, "unit": null, "note": null, "adjustToTaste": false },
+    { "name": "spaghetti", "isHeading": false, "qty": 200, "qtyMax": null, "qtyText": null, "unit": "g", "note": null, "adjustToTaste": false },
+    { "name": "guanciale", "isHeading": false, "qty": 100, "qtyMax": null, "qtyText": null, "unit": "g", "note": "or pancetta", "adjustToTaste": false },
+    { "name": "For the sauce", "isHeading": true, "qty": null, "qtyMax": null, "qtyText": null, "unit": null, "note": null, "adjustToTaste": false },
+    { "name": "egg yolks", "isHeading": false, "qty": 3, "qtyMax": null, "qtyText": null, "unit": "piece", "note": null, "adjustToTaste": false },
+    { "name": "pecorino romano", "isHeading": false, "qty": 50, "qtyMax": null, "qtyText": null, "unit": "g", "note": "grated", "adjustToTaste": false },
+    { "name": "black pepper", "isHeading": false, "qty": null, "qtyMax": null, "qtyText": "to taste", "unit": null, "note": null, "adjustToTaste": true }
+  ],
+  "steps": [
+    { "text": "Prep", "isHeading": true, "videoSeconds": null },
+    { "text": "Bring a large pot of salted water to a boil and cook spaghetti until al dente.", "isHeading": false, "videoSeconds": null },
+    { "text": "While pasta cooks, fry guanciale in a pan until crisp.", "isHeading": false, "videoSeconds": null },
+    { "text": "Finish", "isHeading": true, "videoSeconds": null },
+    { "text": "Whisk egg yolks with pecorino and a generous amount of black pepper.", "isHeading": false, "videoSeconds": null },
+    { "text": "Off the heat, toss hot pasta with guanciale, then quickly stir in the egg mixture until creamy.", "isHeading": false, "videoSeconds": null }
+  ]
+}
