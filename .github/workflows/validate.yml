@@ -32,16 +32,25 @@ jobs:
             npx ajv validate -s schema/recipe.schema.json -d "$f" --spec=draft7
           done
 
-      - name: Check every recipe file is listed in index.json
+      - name: Check each recipe's id matches its filename
         run: |
           node -e '
             const fs = require("fs");
-            const index = JSON.parse(fs.readFileSync("recipes/index.json", "utf8"));
-            const indexed = new Set(index.map(e => e.file));
             const files = fs.readdirSync("recipes").filter(f => f.endsWith(".json") && f !== "index.json");
-            const missing = files.filter(f => !indexed.has(`recipes/${f}`));
-            if (missing.length) {
-              console.error("Recipe file(s) missing from index.json:", missing);
+            const bad = files.filter(f => {
+              const recipe = JSON.parse(fs.readFileSync(`recipes/${f}`, "utf8"));
+              return recipe.id !== f.replace(/\.json$/, "");
+            });
+            if (bad.length) {
+              console.error("Recipe id does not match its filename:", bad);
               process.exit(1);
             }
           '
+
+      - name: recipes/index.json is auto-generated — check it is up to date
+        run: |
+          node scripts/generate-index.js
+          if ! git diff --quiet -- recipes/index.json; then
+            echo "recipes/index.json is out of date. It is regenerated automatically after merge, so no action is needed here unless this is a push to main."
+            git diff -- recipes/index.json
+          fi

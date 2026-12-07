@@ -1,0 +1,34 @@
+name: Update index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "recipes/**"
+      - "!recipes/index.json"
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Regenerate recipes/index.json
+        run: node scripts/generate-index.js
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- recipes/index.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add recipes/index.json
+          git commit -m "chore: regenerate recipes/index.json"
+          git push
