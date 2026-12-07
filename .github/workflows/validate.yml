@@ -10,6 +10,7 @@ on:
     paths:
       - "recipes/**"
       - "schema/**"
+  workflow_dispatch: {}
 
 jobs:
   validate:
